@@ -61,3 +61,23 @@ Unknown values are `null` (never 0, never a guess). Dates `YYYY-MM-DD`. Money as
 Site metric keys: ga4 → sessions, users, new_users, pageviews, conversions. gsc → clicks, impressions, ctr (percent), position. wordpress → posts, comments, form_entries. woocommerce → orders, revenue, avg_order. Any key in `not_connected` must be a network id, an ads platform or a site source.
 
 `unavailable` = connected, but the platform refused the statistics (permission not approved yet, missing scope). One short Hebrew reason, no technical words. It shows as a muted card, not as a connect card.
+
+
+## `ads_detail` (optional): the "מודעות" tab
+
+```json
+"ads_detail": {
+  "cfg": {"salesLabel": "מכירות: הקורס שלי", "salesShort": "הקורס"},
+  "camps": [{"id": "1202…", "group": "course", "title": "קורס · יוני", "status": "PAUSED", "objective": "OUTCOME_SALES",
+             "thumb": "https://…", "url": "https://instagram.com/reel/…", "start": "2026-06-01T10:00:00+03:00", "stop": null,
+             "budget": 1500, "budget_kind": "50 ₪ ליום", "spend": 1320.5, "impr": 40210, "reach": 18000, "clicks": 610,
+             "lpv": 480, "views": 0, "eng": 900, "purch": 6, "rev": 1782, "leads": 30, "pv": 120, "freq": 2.1}],
+  "rows": [{"t": "2026-06-01", "g": "d", "c": "1202…", "spend": 48.2, "impr": 1500, "clicks": 22, "lpv": 18,
+            "views": 0, "eng": 30, "purch": 1, "rev": 297, "leads": 2}],
+  "creatives": [{"name": "גרפיקה 1", "img": "https://…", "spend": 600, "impr": 18000, "clicks": 300, "lpv": 250,
+                 "purch": 4, "rev": 1188, "leads": 12, "views": 0, "pv": 90}],
+  "proposals": [{"id": "p1", "kind": "הפעלה מחדש", "title": "…", "why": "…", "goal": "מכירות", "budget": "₪80 ליום · שבוע", "expect": "…", "thumb": ""}]
+}
+```
+
+`group`: "course" = sales or leads, "live" = followers / engagement / traffic. `g`: "d" daily (t = date) or "h" hourly (t = "YYYY-MM-DDTHH:00", local time). Missing numbers in camps/rows/creatives may be left out (they count as 0 in sums; a section with no data simply does not show). Every number still comes from a tool result in this run.

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>מרכז השליטה · מודעות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#f6f9fc;--panel:#fff;--fg:#0a2540;--muted:#5b6b82;--faint:#8898aa;--line:#e6ebf1;--navy:#0a2540;
+--c1:#635bff;--c2:#00c2ff;--c3:#ff5996;--c4:#ffb14a;--c5:#0bd5a0;--ok:#0a9d6c;--bad:#df1b41;
+--r:14px;--shadow:0 1px 1px rgba(10,37,64,.04),0 8px 24px -12px rgba(10,37,64,.18)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Heebo,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.num,.big,.chip b,td.n,.tip b,.fv{font-family:Inter,Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:#c8d3e4;padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;padding:0 8px}
+.logo{width:30px;height:30px;border-radius:10px;background:conic-gradient(from 210deg,var(--c1),var(--c2),var(--c5),var(--c4),var(--c3),var(--c1))}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:500;padding:10px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.on{background:rgba(99,91,255,.3);color:#fff}
+.nav svg{width:18px;height:18px;flex:none}
+.conn{margin-top:auto;font-size:12.5px;color:#93a3bb;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;line-height:1.45}
+.conn b{color:#fff;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.conn b i{width:8px;height:8px;border-radius:50%;background:var(--c5);box-shadow:0 0 0 4px rgba(11,213,160,.18)}
+.main{padding:28px 22px 72px;min-width:0}
+.inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{margin:2px 0 0;color:var(--muted)}
+.seg{display:flex;background:#e3e8ee;border-radius:11px;padding:3px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(10,37,64,.16)}
+.range{margin:-10px 0 0;color:var(--muted);font-size:13px}.range b{color:var(--fg)}
+.hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:end;
+background:radial-gradient(900px 420px at -8% -20%,rgba(255,177,74,.95),transparent 60%),radial-gradient(700px 420px at 38% 130%,rgba(255,89,150,.9),transparent 62%),radial-gradient(640px 380px at 108% 115%,rgba(0,194,255,.85),transparent 60%),linear-gradient(240deg,#4b3fff 0%,#7a5cff 55%,#b14dff 100%);box-shadow:0 22px 44px -26px rgba(75,63,255,.75)}
+.eyebrow{font-size:13px;font-weight:700;opacity:.88}
+.big{font-size:58px;font-weight:700;letter-spacing:-.04em;line-height:1.05;direction:ltr;text-align:right}
+.hero p{margin:4px 0 0;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(6px);border-radius:12px;padding:8px 12px}
+.chip span{display:block;font-size:12px;opacity:.88}.chip b{font-size:18px;font-weight:700}
+.hero svg{display:block;width:100%;height:180px;overflow:visible}
+.hero svg text{fill:rgba(255,255,255,.88);font-size:11px;font-family:Inter,sans-serif}
+.cap{font-size:12.5px;opacity:.88;margin-bottom:6px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kpi{position:relative;overflow:hidden;gap:2px;padding-bottom:0;transition:transform .18s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--k,var(--c1))}
+.lab{font-size:13px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
+.lab i{width:8px;height:8px;border-radius:50%;background:var(--k,var(--c1))}
+.num{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.2;direction:ltr;text-align:right}
+.note{font-size:12.5px;color:var(--faint);min-height:20px}
+.spark{margin:6px -20px 0;height:44px}.spark svg{display:block;width:100%;height:44px}
+h2{font-size:17px;margin:0;font-weight:800}
+.hint{margin:2px 0 0;color:var(--faint);font-size:13px}
+.adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:14px}
+.ad{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px}
+.ad img{width:150px;height:200px;object-fit:cover;border-radius:12px;display:block;box-shadow:0 10px 24px -12px rgba(10,37,64,.5)}
+.ad h3{margin:0;font-size:17px;font-weight:800;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#e2f8ef;color:var(--ok)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pill.gray{background:#eef1f6;color:var(--muted)}.pill.gray i{animation:none}
+.meta{font-size:12.5px;color:var(--faint)}
+.bar{height:10px;border-radius:99px;background:#eef1f6;overflow:hidden;margin:8px 0 4px}
+.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c3));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bline{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.bline b{color:var(--fg);font-family:Inter,sans-serif}
+.left{display:flex;gap:8px;margin-top:6px;direction:ltr;justify-content:flex-end}
+.left div{background:#f4f6fb;border-radius:10px;padding:6px 10px;text-align:center;min-width:54px}
+.left b{display:block;font:700 18px Inter,sans-serif}.left span{font-size:11px;color:var(--faint)}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mrow div{background:#f8f9fc;border-radius:10px;padding:8px 10px}
+.mrow span{display:block;font-size:11.5px;color:var(--faint)}.mrow b{font:700 16px Inter,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:260px}
+.chart svg,.donut svg{direction:ltr}.chart text,.donut text{fill:var(--faint);font-size:11px;font-family:Inter,sans-serif}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--navy);color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;white-space:nowrap;z-index:3;box-shadow:0 10px 24px rgba(10,37,64,.3)}
+.tip div:first-child{color:#9fb0c8;margin-bottom:3px}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:6px}
+.donut{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut svg{width:150px;height:150px}
+.dl{display:flex;flex-direction:column;gap:8px;font-size:13px;width:100%}
+.dl div{display:flex;align-items:center;gap:8px}.dl i{width:10px;height:10px;border-radius:3px;flex:none}
+.dl b{margin-right:auto;font-family:Inter,sans-serif}
+.ins{background:linear-gradient(135deg,#0a2540,#1c3d6e);color:#fff;border:0}
+.ins h2{color:#fff}.ins ul{margin:4px 0 0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px}
+.ins li{line-height:1.5}.ins b{color:#ffd59a}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;font-weight:700;color:var(--faint);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+td{padding:9px 8px;border-bottom:1px solid #f0f3f7;white-space:nowrap}
+td.n{text-align:left}th.n{text-align:left}
+tbody tr:hover td{background:#fafbfe}
+.foot{color:var(--faint);font-size:12px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.nav{flex-direction:row}.conn{display:none}.hero,.two{grid-template-columns:1fr}.big{font-size:46px}.ad{grid-template-columns:110px minmax(0,1fr)}.ad img{width:110px;height:150px}.mrow{grid-template-columns:repeat(2,1fr)}}
+
+.views{display:flex;gap:8px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--muted);padding:9px 14px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.vbtn i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.vbtn[aria-pressed="true"]{border-color:var(--fg);color:var(--fg);box-shadow:0 4px 14px -6px rgba(10,37,64,.35)}
+.bars2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.money{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.money .lbl{font-size:13px;font-weight:700;opacity:.88}
+.big.in{color:#ffe7a8}
+.roas{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-weight:700;margin-top:6px}
+.funnel{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.fs{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px}
+.fs .fb{height:30px;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));display:flex;align-items:center;padding:0 10px;color:#fff;font:700 13px Inter,sans-serif;min-width:52px;transition:width 1s}
+.fs .fp{color:var(--faint);font-size:12px;text-align:left}
+.ig{display:flex;flex-direction:column;gap:10px}
+.igtop{display:flex;align-items:center;gap:12px}
+.igav{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);padding:2.5px}
+.igav span{display:flex;width:100%;height:100%;border-radius:50%;background:#fff;align-items:center;justify-content:center;font:800 18px Inter;color:#d62976}
+.reel{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.reel img{width:44px;height:58px;object-fit:cover;border-radius:8px}
+.reel b{font-family:Inter,sans-serif}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cr{padding:0;overflow:hidden;gap:0}
+.cr .ci{position:relative;height:230px;background:#eef1f6;overflow:hidden}
+.cr .ci img{width:100%;height:100%;object-fit:cover;display:block}
+.cr .tag{position:absolute;top:10px;right:10px;background:rgba(10,37,64,.82);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px}
+.cr .win{background:linear-gradient(90deg,#ffb14a,#ff5996)}
+.cr .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cr h3{margin:0;font-size:15px;font-weight:800}
+.cr .cm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cr .cm div{background:#f8f9fc;border-radius:9px;padding:6px 9px}
+.cr .cm span{display:block;font-size:11px;color:var(--faint)}.cr .cm b{font:700 14.5px Inter,sans-serif}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.cmp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:12.5px}
+.cmp span{opacity:.85;margin-left:2px}
+.cmp button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:600;border-radius:99px;padding:3px 11px;cursor:pointer}
+.cmp button[aria-pressed="true"]{background:#ffe08a;color:#3b2a00;border-color:#ffe08a}
+.expl{font-size:12.5px;color:var(--muted);background:#f4f6fb;border-radius:10px;padding:8px 12px;margin-top:4px}
+.embed .app{grid-template-columns:minmax(0,1fr)}.embed .side{display:none}.embed .main{padding:14px 10px 40px}
+.actbar{display:flex;gap:8px;flex-wrap:wrap}
+.abtn{border:0;font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--fg);display:flex;align-items:center;gap:6px;box-shadow:var(--shadow)}
+.abtn.pr{background:linear-gradient(135deg,#635bff,#b14dff);color:#fff;border:0}
+.abtn:disabled{opacity:.6;cursor:wait}
+.alerts{display:flex;flex-direction:column;gap:10px}
+.al{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.al .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.al.bad .ic{background:#fde8ec}.al.warn .ic{background:#fff4e0}.al.good .ic{background:#e2f8ef}
+.al b{display:block;font-size:14.5px}.al span{font-size:13px;color:var(--muted)}
+.al .act{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#f6f9fc;border-radius:10px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pp{padding:0;overflow:hidden;gap:0}
+.pp .pt{height:120px;background:linear-gradient(135deg,#0a2540,#635bff 60%,#ff5996);position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:13px}
+.pp .pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.pp .pt span{position:relative;background:rgba(10,37,64,.75);border-radius:99px;padding:3px 10px}
+.pp .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.pp h3{margin:0;font-size:15px;line-height:1.35}
+.pp p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.pp .kv{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.pp .kv i{font-style:normal;background:#f4f6fb;border-radius:8px;padding:3px 8px}
+.pp .row{display:flex;gap:8px;margin-top:6px}
+.pp .ok{flex:1;border:0;border-radius:10px;padding:9px;font:inherit;font-weight:800;color:#fff;background:#0a9d6c;cursor:pointer}
+.pp .no{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;cursor:pointer}
+.demo{font-size:11px;font-weight:700;color:#8a6d00;background:#fff4c2;border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+.sheet{position:fixed;inset:0;background:rgba(10,37,64,.45);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}.sheet .box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+.sheet input,.sheet select,.sheet textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:40;max-width:90vw}
+.toast.on{opacity:1}
+@media(max-width:600px){.al{grid-template-columns:34px minmax(0,1fr)}.al .act{grid-column:2;justify-self:start}}
+.tabhide{display:none!important}
+.inner>*{min-width:0;max-width:100%}
+.mrow{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))!important}.ad>div{min-width:0}
+@media(max-width:700px){.atabs button{flex:none;font-size:13.5px;padding:10px 12px}.atabs{top:6px}}
+.atabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:5;overflow-x:auto;scrollbar-width:none}
+.atabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;color:var(--muted);padding:11px 14px;border-radius:12px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.atabs button:hover{background:#f4f6fb;color:var(--fg)}
+.atabs button.on{background:linear-gradient(135deg,#635bff,#b14dff);color:#fff;box-shadow:0 8px 20px -10px rgba(99,91,255,.8)}
+.atabs i{font-style:normal;font-size:11px;font-weight:800;background:#ff5996;color:#fff;border-radius:99px;padding:1px 7px;min-width:18px}
+.atabs i:empty{display:none}
+.tabhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><span class="logo"></span>מרכז השליטה</div>
+  <nav class="nav">
+    <a href="#" id="nav-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>סושיאל</a>
+    <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>מודעות</a>
+  </nav>
+  <div class="conn"><b><i></i>מחובר דרך MCP Ads</b>Meta Ads · Instagram<br><span id="gen"></span></div>
+</aside>
+<main class="main"><div class="inner">
+  <div class="head">
+    <div><h1>המודעות שלי</h1><p class="sub">כמה יצא, כמה נכנס, ומה באמת עבד</p></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="abtn" id="a-ref">🔄 רענן נתונים</button><div class="seg" id="seg" data-tab="ov da"></div></div>
+  </div>
+  <nav class="atabs" id="atabs">
+    <button data-go="ov">📊 סקירה</button><button data-go="cr">🎨 קריאייטיבים</button><button data-go="al">🚨 התראות<i id="b-al"></i></button><button data-go="ap">✅ אישורים<i id="b-ap"></i></button><button data-go="da">📈 נתונים</button>
+  </nav>
+  <input type="file" id="a-file" accept="image/*,video/*" multiple hidden>
+  <div data-tab="ov da" class="views" id="views"></div>
+  <p data-tab="ov da" class="range" id="range"></p>
+  <section data-tab="ov" class="hero">
+    <div>
+      <div class="money">
+        <div><div class="lbl">כמה יצא</div><div class="big" id="h-spend">₪0</div></div>
+        <div id="h-in-wrap"><div class="lbl">כמה נכנס</div><div class="big in" id="h-rev">₪0</div></div>
+      </div>
+      <div id="h-roas"></div>
+      <p id="h-sub"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div><div class="cap"><span id="hc-cap"></span><span id="hc-leg"></span></div><div class="cmp" id="cmp"></div><div id="hero-chart" class="chart"></div></div>
+  </section>
+  <section data-tab="ov" class="grid" id="kpis"></section>
+  <section data-tab="al" class="tabhead"><div><h2>🚨 התראות</h2><p class="hint">מה דורש תשומת לב עכשיו, מחושב מהנתונים</p></div></section>
+  <section data-tab="al" class="alerts" id="alerts"></section>
+  <section data-tab="ap" class="tabhead"><div><h2>✅ אישורים</h2><p class="hint">כל מודעה עוברת דרכך לפני שהיא עולה</p></div><div class="actbar"><button class="abtn pr" id="a-new">➕ מודעה חדשה</button></div></section>
+  <section data-tab="ap"><h2>⏳ ממתינות לאישור</h2><p class="hint">מודעות ש-Claude מציע לפי מה שעבד. מאשרים, והוא מקים אותן מושהות</p></section>
+  <section data-tab="ap" class="pgrid" id="pending"></section>
+  <section data-tab="ap" id="appr-sec"><h2>✅ אושרו</h2><p class="hint">מה שאישרת, ומה שכבר באוויר</p></section>
+  <section data-tab="ap" class="pgrid" id="approved"></section>
+  <section data-tab="cr" id="upl-sec"><h2>📁 קריאייטיבים שהעלית</h2><p class="hint">מחכים לשימוש במודעה הבאה</p></section>
+  <section data-tab="cr" class="cgrid" id="uploaded"></section>
+  <section data-tab="ov" class="two">
+    <div class="card"><h2>המשפך</h2><p class="hint" id="f-hint">מחשיפה ועד רכישה</p><div class="funnel" id="funnel"></div><div class="expl" id="expl"></div></div>
+    <div class="card ig" id="igcard"></div>
+  </section>
+  <section data-tab="ov" id="live-sec"><h2>קמפיינים לעוקבים</h2><p class="hint">כמה כבר יצא, כמה נשאר וכמה זמן עד הסוף</p></section>
+  <section data-tab="ov" class="adgrid" id="ads"></section>
+  <section data-tab="cr" class="tabhead"><div><h2>🎨 קריאייטיבים</h2><p class="hint">מה עבד, מה העלית, ומה Claude מציע להכין</p></div><div class="actbar"><button class="abtn pr" id="a-up">⬆️ העלה קריאייטיב</button><button class="abtn" id="a-sug">✨ תציע לי קריאייטיבים</button></div></section>
+  <section data-tab="cr" id="sug-sec" hidden><h2>✨ Claude מציע</h2><p class="hint">לפי הקריאייטיבים שמכרו הכי טוב. מאשרים, והוא מכין</p></section>
+  <section data-tab="cr" class="pgrid" id="crsug" hidden></section>
+  <section data-tab="cr" id="cr-sec"><h2>הקריאייטיבים של הקורס</h2><p class="hint">מה מכר הכי הרבה, ממוין לפי הכנסה</p></section>
+  <section data-tab="cr" class="cgrid" id="creatives"></section>
+  <section data-tab="da" class="two">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><h2 id="c2-title"></h2><p class="hint" id="c2-hint"></p></div><div class="leg" id="c2-leg"></div></div><div id="c-two" class="chart"></div></div>
+    <div class="card"><h2>לאן הלך הכסף</h2><p class="hint">חלוקת ההוצאה בין הקמפיינים</p><div class="donut" id="donut"></div></div>
+  </section>
+  <section data-tab="ov" class="card ins"><h2>✨ מה רואים כאן</h2><ul id="insights"></ul></section>
+  <section data-tab="da" class="card"><h2>כל הקמפיינים</h2><p class="hint">לוחצים על כותרת כדי למיין</p><div class="wrap"><table id="ctbl"></table></div></section>
+  <section data-tab="da" class="card"><h2 id="t-title">פירוט לפי זמן</h2><p class="hint">לוחצים על כותרת כדי למיין</p><div class="wrap"><table id="tbl"></table></div></section>
+  <p class="foot" id="foot"></p>
+</div></main>
+</div>
+<div class="sheet" id="sheet"><div class="box">
+  <h2>➕ מודעה חדשה <span class="demo">דמו</span></h2>
+  <p class="hint" style="margin:0">כותבים במילים מה רוצים, Claude מכין את המודעה, והיא נכנסת ל״ממתינות לאישור״.</p>
+  <select id="n-goal"><option>כניסות לפרופיל (עוקבים)</option><option>מכירות</option><option>לידים</option><option>הרשמה לוובינר</option></select>
+  <textarea id="n-text" rows="3" placeholder="למשל: קדם את הרילס של Claude Duet לגברים ונשים 25-45 שמתעניינים ב-AI"></textarea>
+  <input id="n-budget" placeholder="תקציב, למשל ₪50 ליום ליומיים">
+  <div style="display:flex;gap:8px"><button class="abtn pr" id="n-go" style="flex:1;justify-content:center">שלח לאישור</button><button class="abtn" id="n-x">ביטול</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+if(window.self!==window.top)document.documentElement.classList.add('embed');
+const D=/*__DATA__*/null;
+const COLORS=['#635bff','#ff5996','#00c2ff','#ffb14a','#0bd5a0'];
+const $=s=>document.querySelector(s);
+const ils=v=>'₪'+(Math.abs(v)>=100?Math.round(v).toLocaleString('he-IL'):v.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const n=v=>Math.round(v).toLocaleString('he-IL');
+const pct=v=>(v*100).toFixed(1)+'%';
+const CAMP=Object.fromEntries(D.camps.map((c,i)=>[c.id,{...c,color:COLORS[i%5]}]));
+const OBJ={OUTCOME_ENGAGEMENT:'מעורבות',LINK_CLICKS:'קליקים',OUTCOME_TRAFFIC:'תנועה',OUTCOME_SALES:'מכירות'};
+const CFG=Object.assign({salesLabel:'מכירות',liveLabel:'קמפיינים לעוקבים',salesSub:'קמפייני המכירות',liveSub:'קמפיינים להגדלת עוקבים ומעורבות',allSub:'כל הקמפיינים',salesClick:'קליקים לדף הנחיתה',liveClick:'קליקים לפרופיל',salesShort:'קמפייני המכירות',api:null,social:null},D.cfg||{});
+const VIEWS=[['all','כל הקמפיינים','#0a2540'],['course',CFG.salesLabel,'#ffb14a'],['live',CFG.liveLabel,'#635bff']].filter(v=>v[0]==='all'||D.camps.some(c=>c.group===v[0]));
+const RANGES={h:[['24','24 שעות'],['today','היום'],['yday','אתמול'],['all','מההתחלה']],d:[['7','7 ימים אחרונים'],['14','14 ימים אחרונים'],['all','כל התקופה']]};
+let V='all',R='all',CMP='rev';
+const CL=()=>V==='live'?CFG.liveClick:V==='course'?CFG.salesClick:'קליקים';
+const gran=()=>V==='live'&&D.rows.some(r=>r.g==='h')?'h':'d';
+const ilDay=ms=>new Date(ms).toLocaleDateString('sv-SE',{timeZone:'Asia/Jerusalem'});
+const K=['spend','impr','clicks','lpv','views','eng','purch','rev','leads'];
+function rows(){
+  let rs=D.rows.filter(r=>V==='all'||CAMP[r.c].group===V);
+  if(gran()==='d'){const m={};rs.forEach(r=>{const t=r.t.slice(0,10)+'T00:00',o=m[t+r.c]||(m[t+r.c]={t,c:r.c,...Object.fromEntries(K.map(k=>[k,0]))});K.forEach(k=>o[k]+=r[k])});rs=Object.values(m).sort((a,b)=>a.t<b.t?-1:1)}
+  if(!rs.length||R==='all')return rs;
+  const last=new Date(rs[rs.length-1].t);
+  if(R==='today')return rs.filter(r=>r.t.slice(0,10)===ilDay(Date.now()));
+  if(R==='yday')return rs.filter(r=>r.t.slice(0,10)===ilDay(Date.now()-864e5));
+  if(R==='24')return rs.filter(r=>new Date(r.t)>new Date(last-864e5));
+  return rs.filter(r=>new Date(r.t)>new Date(last-(+R)*864e5));
+}
+const sum=(rs,k)=>rs.reduce((s,r)=>s+(r[k]||0),0);
+function byT(rs){const m={};rs.forEach(r=>{const o=m[r.t]||(m[r.t]={t:r.t,...Object.fromEntries(K.map(k=>[k,0]))});K.forEach(k=>o[k]+=r[k])});return Object.values(m).sort((a,b)=>a.t<b.t?-1:1)}
+const hl=t=>t.slice(11,16), dl=t=>t.slice(8,10)+'.'+t.slice(5,7);
+const tl=t=>gran()==='h'?dl(t)+' · '+hl(t):dl(t)+'.'+t.slice(2,4);
+function lineChart(box,pts,series,opt={}){
+  box.innerHTML='';if(!pts.length){box.innerHTML='<p class="hint">אין נתונים בטווח הזה</p>';return}
+  const own=series.find(s=>s.own),W=box.clientWidth||600,H=opt.h||260,P={l:44,r:own?44:10,t:14,b:26};
+  const max=Math.max(1,...pts.flatMap(p=>series.filter(s=>!s.own).map(s=>p[s.k])))*1.12,omax=own?Math.max(1,...pts.map(p=>p[own.k]))*1.12:1;
+  const x=i=>P.l+(pts.length<2?0.5:(i/(pts.length-1)))*(W-P.l-P.r), y=(v,s)=>P.t+(1-v/(s&&s.own?omax:max))*(H-P.t-P.b);
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let g='';const light=opt.light;
+  for(let i=0;i<=3;i++){const v=max/1.12*i/3,yy=y(v);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}" stroke="${light?'rgba(255,255,255,.18)':'#eef1f6'}"/><text x="4" y="${yy+4}">${opt.fmt?opt.fmt(v):n(v)}</text>`+(own?`<text x="${W-4}" y="${yy+4}" text-anchor="end" style="fill:${own.c}">${(own.afmt||n)(omax/1.12*i/3)}</text>`:'')}
+  const step=Math.max(1,Math.ceil(pts.length/(W<500?4:7)));pts.forEach((p,i)=>{if(i%step===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${gran()==='h'?(pts.length>30?dl(p.t)+' '+hl(p.t):hl(p.t)):dl(p.t)}</text>`});
+  series.forEach(s=>{const d=pts.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p[s.k],s)}`).join('');
+    if(s.area){const id='g'+Math.random().toString(36).slice(2);g+=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity="${light?.5:.25}"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${x(pts.length-1)},${y(0,s)}L${x(0)},${y(0,s)}Z" fill="url(#${id})"/>`}
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${light?3:2.4}" stroke-linejoin="round" stroke-linecap="round" style="stroke-dasharray:6000;stroke-dashoffset:6000;animation:dr 1.4s ease forwards"/>`});
+  g+=`<line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="${light?'#fff':'#0a2540'}" stroke-dasharray="3 3" opacity="0"/>`;
+  svg.innerHTML=g+'<style>@keyframes dr{to{stroke-dashoffset:0}}</style>';box.appendChild(svg);
+  const tip=document.createElement('div');tip.className='tip';tip.style.display='none';box.appendChild(tip);
+  const cx=svg.querySelector('#cx');
+  const move=e=>{const b=svg.getBoundingClientRect(),cX=(e.touches?e.touches[0].clientX:e.clientX),mx=(cX-b.left)/b.width*W;let i=Math.round((mx-P.l)/(W-P.l-P.r)*(pts.length-1));i=Math.max(0,Math.min(pts.length-1,i));const p=pts[i];
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('opacity',.6);
+    tip.innerHTML=`<div>${tl(p.t)}</div>`+series.map(s=>`<div><i style="background:${s.c}"></i>${s.name}: <b>${s.fmt?s.fmt(p[s.k]):n(p[s.k])}</b></div>`).join('');
+    tip.style.display='block';const left=x(i)/W*b.width;tip.style.left=Math.min(b.width-tip.offsetWidth,Math.max(0,left-tip.offsetWidth/2))+'px'};
+  svg.addEventListener('mousemove',move);svg.addEventListener('touchmove',move,{passive:true});
+  svg.addEventListener('mouseleave',()=>{tip.style.display='none';cx.setAttribute('opacity',0)});
+}
+function spark(box,vals,c){if(!vals.length)vals=[0];const W=200,H=44,max=Math.max(1e-9,...vals);const d=vals.map((v,i)=>`${i?'L':'M'}${vals.length<2?W/2:i/(vals.length-1)*W},${H-4-(v/max)*(H-10)}`).join('');
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}L${W},${H}L0,${H}Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2"/></svg>`}
+function countUp(el,val,fmt){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(val*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function timeLeft(stop){const ms=new Date(stop)-Date.now();if(ms<=0)return null;return {d:Math.floor(ms/864e5),h:Math.floor(ms%864e5/36e5),m:Math.floor(ms%36e5/6e4)}}
+function sortable(el,cols,data,k0){const draw=(k,dir)=>{data.sort((a,b)=>(a[k]>b[k]?1:-1)*dir);el.innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[3]?'':'n'}" data-k="${c[0]}">${c[1]}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${cols.map(c=>`<td class="${c[3]?'':'n'}">${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  el.querySelectorAll('th').forEach(th=>th.onclick=()=>draw(th.dataset.k,th.dataset.k===k?-dir:-1))};draw(k0,-1)}
+function render(){
+  $('#views').innerHTML=VIEWS.map(v=>`<button class="vbtn" style="--k:${v[2]}" data-v="${v[0]}" aria-pressed="${V===v[0]}"><i></i>${v[1]}</button>`).join('');
+  document.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>{V=b.dataset.v;R='all';CMP=V==='live'?'views':'rev';render()});
+  $('#seg').innerHTML=RANGES[gran()].map(r=>`<button data-r="${r[0]}" aria-pressed="${R===r[0]}">${r[1]}</button>`).join('');
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{R=b.dataset.r;render()});
+  const rs=rows(),T=byT(rs),camps=D.camps.filter(c=>V==='all'||c.group===V);
+  $('#range').innerHTML=rs.length?`מציג <b>${tl(rs[0].t)}</b> עד <b>${tl(rs[rs.length-1].t)}</b> · ${T.length} ${gran()==='h'?'שעות':'ימים'} עם נתונים`:'אין נתונים בטווח הזה';
+  const S=Object.fromEntries(K.map(k=>[k,sum(rs,k)]));
+  countUp($('#h-spend'),S.spend,ils);
+  const hasRev=S.rev>0;$('#h-in-wrap').style.display=hasRev?'':'none';
+  if(hasRev)countUp($('#h-rev'),S.rev,ils);
+  $('#h-roas').innerHTML=hasRev?`<span class="roas">על כל ₪1 שיצא חזרו ₪${(S.rev/S.spend).toFixed(2)}</span>`:'';
+  $('#h-sub').textContent=V==='live'?CFG.liveSub:V==='course'?CFG.salesSub:CFG.allSub;
+  const chips=hasRev||S.purch?[['רכישות',n(S.purch)],['לידים (פניות בהודעות)',n(S.leads)],['עלות לרכישה',S.purch?ils(S.spend/S.purch):'—'],['עלות לליד',S.leads?ils(S.spend/S.leads):'—']]:[['חשיפות',n(S.impr)],[CL(),n(S.clicks)],['צפיות בסרטון',n(S.views)],['עלות לקליק',S.clicks?ils(S.spend/S.clicks):'—']];
+  $('#chips').innerHTML=chips.map(([a,b])=>`<div class="chip"><span>${a}</span><b>${b}</b></div>`).join('');
+  const CM=[['rev','כסף שנכנס'],['views','צפיות'],['impr','חשיפות'],['clicks',CL()],['leads','לידים'],['purch','רכישות']].filter(c=>S[c[0]]>0);
+  if(!CM.find(c=>c[0]===CMP))CMP=CM[0]?CM[0][0]:null;
+  $('#cmp').innerHTML=CM.length?'<span>להשוות ל:</span>'+CM.map(c=>`<button data-k="${c[0]}" aria-pressed="${CMP===c[0]}">${c[1]}</button>`).join(''):'';
+  document.querySelectorAll('#cmp button').forEach(x=>x.onclick=()=>{CMP=x.dataset.k;render()});
+  const hs=[{k:'spend',c:'#fff',name:'יצא',area:1,fmt:ils}],cl=CM.find(c=>c[0]===CMP);
+  if(cl)hs.push(CMP==='rev'?{k:'rev',c:'#ffe08a',name:'נכנס',fmt:ils}:{k:CMP,c:'#ffe08a',name:cl[1],own:1});
+  $('#hc-cap').textContent='יצא'+(cl?' מול '+cl[1]:'')+(gran()==='h'?', לפי שעה':', לפי יום');
+  $('#hc-leg').innerHTML=cl?`<span style="opacity:.92">⬜ יצא (משמאל) · 🟨 ${cl[1]}${CMP==='rev'?'':' (מימין)'}</span>`:'';
+  lineChart($('#hero-chart'),T,hs,{h:190,light:1,fmt:v=>'₪'+n(v)});
+  const live=D.camps.filter(c=>c.group==='live'),budget=live.reduce((s,a)=>s+a.budget,0),spentLive=live.reduce((s,a)=>s+a.spend,0);
+  const KP=[];
+  if(hasRev){KP.push(['הכנסה',ils(S.rev),'#ffb14a','לפי הפיקסל של מטא',T.map(t=>t.rev)],['החזר על ההוצאה (ROAS)',(S.rev/S.spend).toFixed(2)+'x','#0bd5a0','כמה שקלים חזרו על כל שקל',T.map(t=>t.spend?t.rev/t.spend:0)])}
+  if(S.purch)KP.push(['עלות לרכישה',ils(S.spend/S.purch),'#ff5996',`${n(S.purch)} רכישות`,T.map(t=>t.purch)]);
+  if(S.leads)KP.push(['לידים',n(S.leads),'#00c2ff',`פניות בהודעות · ${ils(S.spend/S.leads)} לליד`,T.map(t=>t.leads)]);
+  if(S.lpv)KP.push(['כניסות לדף הנחיתה',n(S.lpv),'#635bff',`${ils(S.spend/S.lpv)} לכניסה`,T.map(t=>t.lpv)]);
+  const PVt=camps.reduce((s,c)=>s+(c.pv||0),0);if(PVt&&R==='all')KP.push(['כניסות לפרופיל באינסטגרם',n(PVt),'#d62976',`${ils(S.spend/PVt)} לכניסה · מכל הקמפיינים`,camps.map(c=>c.pv||0)]);
+  KP.push(['שיעור הקלקה (CTR)',S.impr?pct(S.clicks/S.impr):'—','#0bd5a0','מתוך כל מי שראה את המודעה',T.map(t=>t.impr?t.clicks/t.impr:0)],
+    ['עלות לאלף חשיפות (CPM)',S.impr?ils(S.spend/S.impr*1000):'—','#635bff',`${n(S.impr)} חשיפות`,T.map(t=>t.impr?t.spend/t.impr*1000:0)],
+    ['אינטראקציות',n(S.eng),'#ff5996','צפיות, לייקים, שמירות ותגובות',T.map(t=>t.eng)]);
+  if(V!=='course'&&live.length)KP.push(['נשאר בתקציב (עוקבים)',ils(Math.max(0,budget-spentLive)),'#ffb14a',`מתוך ${ils(budget)} שתוכננו`,live.map(a=>a.spend)]);
+  $('#kpis').innerHTML=KP.map((k,i)=>`<div class="card kpi" style="--k:${k[2]}"><div class="lab"><i></i>${k[0]}</div><div class="num">${k[1]}</div><div class="note">${k[3]}</div><div class="spark" id="sp${i}"></div></div>`).join('');
+  KP.forEach((k,i)=>spark($('#sp'+i),k[4],k[2]));
+  // funnel
+  const pvAll=camps.reduce((s,c)=>s+(c.pv||0),0);
+  const F=S.purch?[['חשיפות',S.impr],[CL(),S.clicks],['כניסות לדף',S.lpv],['לידים',S.leads],['רכישות',S.purch]].filter(f=>f[1]):[['חשיפות',S.impr],['צפיות בסרטון',S.views],[CL(),S.clicks]].filter(f=>f[1]);
+  if(!S.purch&&pvAll&&R==='all')F.push(['כניסות לפרופיל',pvAll]);
+  const fmax=Math.log10(Math.max(10,F[0][1]));
+  $('#funnel').innerHTML=F.map((f,i)=>`<div class="fs"><span>${f[0]}</span><div><div class="fb" style="width:${Math.max(12,Math.log10(Math.max(1,f[1]))/fmax*100)}%">${n(f[1])}</div></div><span class="fp">${i&&f[1]<=F[i-1][1]?(f[1]/F[i-1][1]*100).toFixed(f[1]/F[i-1][1]<.01?2:1)+'%':''}</span></div>`).join('');
+  $('#f-hint').textContent=S.purch?'מחשיפה ועד רכישה · האחוז הוא המעבר מהשלב הקודם':'מחשיפה ועד פעולה · האחוז הוא המעבר מהשלב הקודם';
+  $('#expl').innerHTML=CFG.expl?(V==='live'?CFG.expl.live:V==='course'?CFG.expl.sales:CFG.expl.all):(V==='live'?`<b>מה זה ${CFG.liveClick}?</b> מי שלחץ על המודעה ועבר לפרופיל או לקישור שבמודעה.`:V==='course'?`<b>מה זה ${CFG.salesClick}?</b> מי שלחץ על הכפתור במודעה ועבר לדף. כניסה לדף = מי שגם חיכה שהדף ייטען.`:'<b>מה זה קליק?</b> לחיצה על הקישור שבמודעה: לפרופיל בקמפיינים לעוקבים, לדף הנחיתה בקמפייני מכירות.');
+  // instagram card
+  if(!D.ig){$('#igcard').style.display='none'}else{
+  const ig=D.ig,lv=live.filter(c=>c.reel_likes);
+  $('#igcard').innerHTML=`<div class="igtop"><div class="igav"><span>IG</span></div><div><h2>אינסטגרם</h2><div class="meta" dir="ltr" style="text-align:right">@${ig.username}</div></div></div>
+    <div><div class="lab">עוקבים עכשיו</div><div class="num" id="igf">0</div></div>
+    ${lv.map(c=>`<div class="reel"><img src="${c.thumb}" alt=""><span>${c.title}</span><span>❤️ <b>${n(c.reel_likes)}</b> · 💬 <b>${n(c.reel_comments)}</b></span></div>`).join('')}
+    <div class="meta">כמה עוקבים הצטרפו מכל סרטון: מטא מוסרים את זה רק דרך הרשאת הסטטיסטיקות של אינסטגרם, שעוד בבדיקה אצלם. ברגע שתאושר, זה נכנס לכל קריאייטיב. עד אז מוצגות הכניסות לפרופיל, הצעד שלפני מעקב.</div>`;
+  countUp($('#igf'),ig.followers,n);}
+  // live ads
+  const showLive=V!=='course';$('#live-sec').style.display=$('#ads').style.display=showLive?'':'none';
+  $('#ads').innerHTML=showLive?live.map(a=>{const left=a.stop?timeLeft(a.stop):null,used=a.budget?Math.min(1,a.spend/a.budget):0;
+    return `<article class="card ad">${a.thumb?`<a href="${a.url||'#'}" target="_blank" rel="noopener"><img src="${a.thumb}" alt=""></a>`:`<div style="width:100%;aspect-ratio:3/4;border-radius:12px;background:linear-gradient(135deg,#635bff,#ff5996)"></div>`}<div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${a.status==='ACTIVE'?'<span class="pill"><i></i>באוויר</span>':'<span class="pill gray"><i></i>מושהה</span>'}<span class="meta">מטרה: ${OBJ[a.objective]||a.objective} · ${a.budget_kind}</span></div>
+      <h3 style="margin-top:6px">${a.title}</h3>
+      <div class="bar"><span style="width:0" data-w="${(used*100).toFixed(1)}%"></span></div>
+      <div class="bline"><span>יצא <b>${ils(a.spend)}</b></span><span>מתוך <b>${ils(a.budget)}</b></span></div>
+      ${left?`<div class="left" data-stop="${a.stop}"><div><b>${left.m}</b><span>דקות</span></div><div><b>${left.h}</b><span>שעות</span></div><div><b>${left.d}</b><span>ימים</span></div></div><div class="meta" style="text-align:left">עד סוף הקמפיין</div>`:'<div class="meta">הקמפיין הסתיים</div>'}
+      <div class="mrow" style="grid-template-columns:repeat(5,1fr)"><div><span>הגיע ל-</span><b>${n(a.reach)}</b></div><div><span>כניסות לפרופיל</span><b>${n(a.pv)}</b></div><div><span>${a.clicks?'קליקים':'צפיות'}</span><b>${n(a.clicks||a.views)}</b></div><div><span>${a.clicks?'עלות לקליק':'עלות לצפייה'}</span><b>${a.clicks?ils(a.spend/a.clicks):a.views?ils(a.spend/a.views):'—'}</b></div><div><span>עלות לכניסה</span><b>${a.pv?ils(a.spend/a.pv):'—'}</b></div></div>
+    </div></article>`}).join(''):'';
+  setTimeout(()=>document.querySelectorAll('.bar span').forEach(s=>s.style.width=s.dataset.w),60);
+  // creatives
+  const showCr=V!=='live';$('#cr-sec').style.display=$('#creatives').style.display=showCr?'':'none';
+  $('#creatives').innerHTML=showCr?D.creatives.map((c,i)=>`<article class="card cr"><div class="ci">${c.img?`<img src="${c.img}" alt="" loading="lazy">`:''}${i===0&&c.rev?'<span class="tag win">🏆 הכי מכר</span>':c.video?'<span class="tag">🎬 סרטון</span>':''}</div><div class="cb"><h3>${c.name}</h3>
+    <div class="cm"><div><span>יצא</span><b>${ils(c.spend)}</b></div><div><span>נכנס</span><b class="${c.rev>c.spend?'pos':''}">${c.rev?ils(c.rev):'—'}</b></div><div><span>רכישות</span><b>${n(c.purch)}</b></div><div><span>ROAS</span><b class="${c.rev>c.spend?'pos':c.rev?'':'neg'}">${c.rev?(c.rev/c.spend).toFixed(2)+'x':'0'}</b></div><div><span>CTR</span><b>${pct(c.clicks/c.impr)}</b></div><div><span>לידים</span><b>${n(c.leads)}</b></div><div><span>כניסות לפרופיל</span><b>${n(c.pv)}</b></div><div><span>עלות לכניסה</span><b>${c.pv?ils(c.spend/c.pv):'—'}</b></div></div></div></article>`).join(''):'';
+  // second chart
+  if(hasRev||S.purch){$('#c2-title').textContent='רכישות ולידים לאורך הזמן';$('#c2-hint').textContent=gran()==='h'?'לפי שעה':'לפי יום';
+    $('#c2-leg').innerHTML='<span><i style="background:var(--c3)"></i>רכישות</span><span><i style="background:var(--c2)"></i>לידים</span>';
+    lineChart($('#c-two'),T,[{k:'leads',c:'#00c2ff',name:'לידים',area:1},{k:'purch',c:'#ff5996',name:'רכישות'}]);}
+  else{$('#c2-title').textContent='קליקים וצפיות לאורך הזמן';$('#c2-hint').textContent='לפי שעה, שעון ישראל';
+    $('#c2-leg').innerHTML='<span><i style="background:var(--c1)"></i>'+CL()+'</span><span><i style="background:var(--c2)"></i>צפיות בסרטון</span>';
+    lineChart($('#c-two'),T,[{k:'clicks',c:'#635bff',name:CL(),area:1},{k:'views',c:'#00c2ff',name:'צפיות בסרטון'}]);}
+  // donut
+  const per=camps.map(c=>({c:CAMP[c.id],v:sum(rs.filter(r=>r.c===c.id),'spend')})).filter(x=>x.v>0),tot=per.reduce((s,x)=>s+x.v,0)||1;
+  let ang=-Math.PI/2,arcs='';per.forEach(x=>{const a2=ang+x.v/tot*Math.PI*2-(per.length>1?0.03:0),lg=a2-ang>Math.PI?1:0,R1=70,r0=46,p=(r,t)=>`${75+r*Math.cos(t)},${75+r*Math.sin(t)}`;
+    arcs+=per.length===1?`<circle cx="75" cy="75" r="58" fill="none" stroke="${x.c.color}" stroke-width="24"/>`:`<path d="M${p(R1,ang)}A${R1},${R1} 0 ${lg} 1 ${p(R1,a2)}L${p(r0,a2)}A${r0},${r0} 0 ${lg} 0 ${p(r0,ang)}Z" fill="${x.c.color}"/>`;ang=a2+(per.length>1?0.03:0)});
+  $('#donut').innerHTML=`<svg viewBox="0 0 150 150">${arcs}<text x="75" y="72" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#0a2540">${ils(tot)}</text><text x="75" y="92" text-anchor="middle">סה״כ</text></svg><div class="dl">${per.map(x=>`<div><i style="background:${x.c.color}"></i>${x.c.title}<b>${Math.round(x.v/tot*100)}%</b></div>`).join('')}</div>`;
+  // insights (only from the numbers above)
+  const ins=[];
+  if(hasRev)ins.push(`יצאו <b>${ils(S.spend)}</b> ונכנסו <b>${ils(S.rev)}</b>: ${S.rev>S.spend?`רווח של <b>${ils(S.rev-S.spend)}</b> על המודעות`:'עוד לא החזיר את עצמו'} (לפני עלויות אחרות).`);
+  if(showCr&&D.creatives.length){const best=D.creatives[0],worst=D.creatives.filter(c=>!c.purch).sort((a,b)=>b.spend-a.spend)[0];
+    ins.push(`הקריאייטיב שמכר הכי הרבה: <b>${best.name}</b>, ${n(best.purch)} רכישות ב-${ils(best.spend)}.`);
+    if(worst)ins.push(`<b>${worst.name}</b> הוציא ${ils(worst.spend)} בלי אף רכישה. אם מריצים שוב, מתחילים ממה שמכר.`);}
+  if(S.leads&&S.purch)ins.push(`על כל רכישה היו בערך <b>${(S.leads/S.purch).toFixed(1)}</b> פניות בהודעות. פנייה שלא נענית היא כסף שהולך לאיבוד.`);
+  if(gran()==='h'){const hh=T.filter(h=>h.impr>=150);if(hh.length){const b=hh.reduce((a,c)=>c.clicks/c.impr>a.clicks/a.impr?c:a);ins.push(`השעה הכי טובה להקלקות: <b>${hl(b.t)}</b> (${dl(b.t)}), עם CTR של <b>${pct(b.clicks/b.impr)}</b>.`)}}
+  if(V!=='course')live.forEach(a=>{if(a.clicks)ins.push(`<b>${a.title}</b>: ${n(a.clicks)} קליקים ב-${ils(a.spend)}, <b>${ils(a.spend/a.clicks)} לקליק</b>.`);else if(a.views)ins.push(`<b>${a.title}</b>: ${n(a.views)} צפיות ב-${ils(a.spend)}, <b>${ils(a.spend/a.views)} לצפייה</b>.`)});
+  $('#insights').innerHTML=ins.map(s=>`<li>${s}</li>`).join('');
+  // campaigns table
+  const CT=camps.map(c=>{const r=rs.filter(x=>x.c===c.id),o=Object.fromEntries(K.map(k=>[k,sum(r,k)]));return {...o,pv:c.pv||0,title:c.title,status:c.status,roas:o.spend?o.rev/o.spend:0,cpa:o.purch?o.spend/o.purch:1e9}}).filter(c=>c.spend>0);
+  sortable($('#ctbl'),[['title','קמפיין',r=>`${r.status==='ACTIVE'?'🟢':'⚪'} ${r.title}`,1],['spend','יצא',r=>ils(r.spend)],['rev','נכנס',r=>r.rev?ils(r.rev):'—'],['roas','ROAS',r=>r.rev?r.roas.toFixed(2)+'x':'—'],['purch','רכישות',r=>n(r.purch)],['cpa','לרכישה',r=>r.purch?ils(r.cpa):'—'],['leads','לידים',r=>n(r.leads)],['pv','כניסות לפרופיל',r=>n(r.pv)],['clicks','קליקים',r=>n(r.clicks)],['impr','חשיפות',r=>n(r.impr)]],CT,'spend');
+  // time table
+  $('#t-title').textContent=gran()==='h'?'פירוט לפי שעה':'פירוט לפי יום';
+  const TR=T.map(r=>({...r,ctr:r.impr?r.clicks/r.impr:0}));
+  const tc=[['t',gran()==='h'?'שעה':'יום',r=>tl(r.t),1],['spend','יצא',r=>ils(r.spend)]];
+  if(hasRev)tc.push(['rev','נכנס',r=>r.rev?ils(r.rev):'—'],['purch','רכישות',r=>n(r.purch)],['leads','לידים',r=>n(r.leads)]);
+  tc.push(['impr','חשיפות',r=>n(r.impr)],['clicks','קליקים',r=>n(r.clicks)],['ctr','CTR',r=>r.impr?pct(r.ctr):'—']);
+  sortable($('#tbl'),tc,TR,'t');
+  $('#gen').textContent='עודכן '+D.generated.slice(11,16)+' · '+dl(D.generated);
+  $('#foot').textContent='הנתונים נמשכים מ-Meta Ads ומאינסטגרם דרך MCP Ads. סכומים בשקלים, שעות בשעון ישראל. ההכנסה היא מה שהפיקסל של מטא דיווח.';
+}
+setInterval(()=>document.querySelectorAll('.left[data-stop]').forEach(el=>{const l=timeLeft(el.dataset.stop);if(l){const b=el.querySelectorAll('b');b[0].textContent=l.m;b[1].textContent=l.h;b[2].textContent=l.d}}),30000);
+let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(render,200)});
+render();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- ACTION CENTER ---------- */
+const API=CFG.api;
+const ask=t=>{const done=()=>toast('הועתק ✓ הדביקו את זה בצ׳אט עם Claude והוא יבצע');try{navigator.clipboard.writeText(t).then(done,()=>{prompt('העתיקו והדביקו בצ׳אט:',t)})}catch(e){prompt('העתיקו והדביקו בצ׳אט:',t)}};
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)};
+const ACT=D.actions||{decisions:{},creatives:[],refresh:{}};
+let localNew=JSON.parse(localStorage.adsNew||'[]');
+function alertsList(){
+  const out=[],now=Date.now();
+  D.camps.filter(c=>c.group==='live'&&c.status==='ACTIVE').forEach(c=>{
+    const st=new Date(c.start),en=new Date(c.stop),frac=Math.min(1,Math.max(.01,(now-st)/(en-st))),exp=c.budget*frac;
+    if(c.spend<exp*.6)out.push(['warn','🐢',`${c.title}: מוציא לאט מדי`,`יצאו ${ils(c.spend)} מתוך ${ils(exp)} שהיו אמורים לצאת עד עכשיו. כנראה הקהל צר מדי או שהמכרז נמוך.`,'להרחיב קהל']);
+    if(c.objective==='OUTCOME_ENGAGEMENT'&&(c.pv||0)<10&&c.spend>5)out.push(['bad','🎯',`${c.title}: לא מביא עוקבים`,`מטרה של מעורבות הביאה רק ${c.pv||0} כניסות לפרופיל ב-${ils(c.spend)}. ${(()=>{const bp=D.camps.filter(x=>x.group==='live'&&x.pv>20).sort((a,b)=>a.spend/a.pv-b.spend/b.pv)[0];return bp?`בקידום של ${bp.title}, מטרת כניסות לפרופיל עלתה ${ils(bp.spend/bp.pv)} לכניסה.`:'כדאי לנסות מטרה של כניסות לפרופיל.'})()}`,'להחליף מטרה']);
+    if(c.pv&&c.spend/c.pv<0.3)out.push(['good','🚀',`${c.title}: עובד מצוין`,`${n(c.pv)} כניסות לפרופיל, ${ils(c.spend/c.pv)} לכניסה. שווה לשקול להגדיל תקציב.`,'להגדיל תקציב']);
+  });
+  const W=D.creatives.filter(c=>!c.purch&&c.spend>150),TOP=D.creatives.filter(c=>c.rev).sort((a,b)=>b.rev/b.spend-a.rev/a.spend).slice(0,2).map(c=>`״${c.name}״`).join(' ול');if(W.length)out.push(['bad','💸',`${W.length} קריאייטיבים הוציאו ${ils(W.reduce((s,c)=>s+c.spend,0))} בלי אף רכישה`,`ב${CFG.salesShort}: ${W.map(c=>c.name+' ('+ils(c.spend)+')').join(', ')}.${TOP?` אם מריצים שוב, מעבירים את התקציב ל${TOP}.`:''}`,'לא להפעיל שוב']);
+  return out;
+}
+function drawActions(){
+  $('#alerts').innerHTML=alertsList().map(a=>`<div class="al ${a[0]}"><div class="ic">${a[1]}</div><div><b>${a[2]}</b><span>${a[3]}</span></div><button class="act" data-fix="${esc(a[4])}">${a[4]}</button></div>`).join('')||'<div class="card">אין התראות כרגע ✓</div>';
+  const dec=ACT.decisions||{},P=[...localNew,...(D.proposals||[])];
+  const card=(p,st)=>`<article class="card pp"><div class="pt">${p.thumb?`<img src="${p.thumb}" alt="">`:''}<span>${esc(p.kind)}</span></div><div class="pb"><h3>${esc(p.title)}${p.local?'<span class="demo">דמו</span>':''}</h3><p>${esc(p.why)}</p><div class="kv"><i>🎯 ${esc(p.goal)}</i><i>💰 ${esc(p.budget)}</i></div><p style="color:var(--fg)">${esc(p.expect||'')}</p>
+    ${st==='pending'?`<div class="row"><button class="ok" data-dec="${p.id}" data-a="approve">✓ מאשר</button><button class="no" data-dec="${p.id}" data-a="reject">לא</button></div>`:`<div class="row"><span class="pill"><i></i>אושר ${esc((dec[p.id]||{}).at||'')}</span><button class="no" data-dec="${p.id}" data-a="reset" style="margin-right:auto">בטל</button></div><p style="font-size:11.5px">Claude מקים אותה מושהית ב-Meta, ואתה מפעיל.</p>`}</div></article>`;
+  const pend=P.filter(p=>!dec[p.id]),appr=P.filter(p=>(dec[p.id]||{}).action==='approve');
+  $('#pending').innerHTML=pend.map(p=>card(p,'pending')).join('')||'<div class="card">אין מודעות שמחכות לאישור ✓</div>';
+  $('#crsug').innerHTML=pend.filter(p=>/קריאייטיב|הפעלה/.test(p.kind)).map(p=>card(p,'pending')).join('')||'<div class="card">אין הצעות פתוחות כרגע</div>';
+  const na=alertsList().filter(a=>a[0]!=='good').length;$('#b-al').textContent=na||'';$('#b-ap').textContent=pend.length||'';
+  const live=D.camps.filter(c=>c.group==='live'&&c.status==='ACTIVE').map(c=>`<article class="card pp"><div class="pt">${c.thumb?`<img src="${c.thumb}" alt="">`:''}<span>באוויר</span></div><div class="pb"><h3>${esc(c.title)}</h3><div class="kv"><i>💰 ${esc(c.budget_kind)}</i><i>יצא ${ils(c.spend)}</i></div><span class="pill"><i></i>באוויר</span></div></article>`).join('');
+  $('#approved').innerHTML=appr.map(p=>card(p,'approved')).join('')+live;
+  const U=ACT.creatives||[];$('#upl-sec').style.display=$('#uploaded').style.display=U.length?'':'none';
+  $('#uploaded').innerHTML=U.map(c=>`<article class="card cr"><div class="ci">${/\.(mp4|mov|m4v|webm)$/i.test(c.file)?`<video src="up/${esc(c.file)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`:`<img src="up/${esc(c.file)}" alt="">`}</div><div class="cb"><h3>${esc(c.name)}</h3><span class="meta">הועלה ${esc(c.at)} · ${c.mb}MB</span></div></article>`).join('');
+  document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=async()=>{const id=b.dataset.dec,a=b.dataset.a;
+    if(a==='reset')delete ACT.decisions[id];else ACT.decisions[id]={action:a,at:new Date().toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','')};
+    drawActions();toast(a==='approve'?'אושר ✓ Claude מקים את המודעה מושהית':a==='reject'?'ירד מהרשימה':'בוטל');
+    if(!API&&a==='approve'){const pp=P.find(x=>x.id===id);ask(`מאשר את ההצעה מהדשבורד: "${pp?pp.title:id}" (${pp?pp.goal+', '+pp.budget:''}). תקים אותה מושהית ותראה לי לפני שמפעילים.`)}
+    if(API&&!id.startsWith('local_'))try{await fetch(API+'ads/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action:a})})}catch(e){}});
+  document.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>API?toast(`נשלח ל-Claude: "${b.dataset.fix}". הוא יציע את השינוי לאישור שלך`):ask(`מהדשבורד: ${b.closest('.al').querySelector('b').textContent}. תציע לי איך ${b.dataset.fix}, ותראה לי לפני שמשנים.`));
+}
+$('#a-up').onclick=()=>API?$('#a-file').click():ask('אני רוצה להעלות קריאייטיב חדש למודעות. אצרף את הקובץ בהודעה הבאה, תשמור אותו ותציע איפה להשתמש בו.');
+$('#a-file').onchange=async()=>{const fs=[...$('#a-file').files];if(!fs.length)return;const b=$('#a-up');b.disabled=true;
+  for(let i=0;i<fs.length;i++){b.textContent=`⏳ מעלה ${i+1}/${fs.length}…`;try{const r=await fetch(API+'ads/creative?name='+encodeURIComponent(fs[i].name),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:fs[i]});const j=await r.json();if(j.ok)ACT.creatives.push({file:j.file,name:fs[i].name,mb:+(fs[i].size/1048576).toFixed(1),at:'עכשיו'})}catch(e){toast('ההעלאה נכשלה')}}
+  b.disabled=false;b.textContent='⬆️ העלה קריאייטיב';toast('הקריאייטיב הועלה ✓');drawActions();setTimeout(()=>$('#upl-sec').scrollIntoView({behavior:'smooth'}),200)};
+$('#a-sug').onclick=()=>{$('#sug-sec').hidden=false;$('#crsug').hidden=false;$('#sug-sec').scrollIntoView({behavior:'smooth'});toast('אלה ההצעות של Claude לפי מה שעבד אצלך')};
+$('#a-new').onclick=()=>$('#sheet').classList.add('on');$('#n-x').onclick=()=>$('#sheet').classList.remove('on');
+$('#n-go').onclick=()=>{const t=$('#n-text').value.trim();if(!t)return toast('תכתוב מה המודעה צריכה לעשות');
+  localNew.unshift({id:'local_'+Date.now(),local:1,kind:'מודעה חדשה',title:t.slice(0,80),why:'ביקשת עכשיו. Claude יכין טקסט, קהל וקריאייטיב.',goal:$('#n-goal').value,budget:$('#n-budget').value||'לפי ההמלצה',expect:'ממתין לאישור שלך'});
+  localStorage.adsNew=JSON.stringify(localNew.slice(0,10));if(!API)ask(`תכין לי מודעה חדשה: ${t}. מטרה: ${$('#n-goal').value}. תקציב: ${$('#n-budget').value||'לפי ההמלצה שלך'}. תקים אותה מושהית ותראה לי לפני שמפעילים.`);$('#sheet').classList.remove('on');$('#n-text').value='';drawActions();toast('נכנס ל״ממתינות לאישור״');showTab('ap')};
+async function pollRef(){try{const r=await(await fetch(API+'ads/status')).json();if((r.refresh||{}).state==='running')return setTimeout(pollRef,15000);toast('הנתונים עודכנו ✓');setTimeout(()=>location.reload(),900)}catch(e){setTimeout(pollRef,20000)}}
+$('#a-ref').onclick=async()=>{if(!API)return ask('תרענן לי את הדשבורד עם הנתונים של היום.');const b=$('#a-ref');b.disabled=true;b.textContent='⏳ מושך נתונים מ-Meta…';try{await fetch(API+'ads/refresh',{method:'POST'});toast('מושך נתונים טריים מ-Meta. לוקח כמה דקות');pollRef()}catch(e){b.disabled=false;b.textContent='🔄 רענן נתונים';toast('לא הצלחתי להתחיל')}};
+if(API&&(ACT.refresh||{}).state==='running'){$('#a-ref').disabled=true;$('#a-ref').textContent='⏳ מושך נתונים מ-Meta…';pollRef()}
+else if(ACT.refresh&&ACT.refresh.finished)$('#a-ref').title='רענון אחרון '+ACT.refresh.finished;
+drawActions();
+/* ---------- TABS ---------- */
+let TAB=localStorage.adsTab||'ov';
+function showTab(t){TAB=t;localStorage.adsTab=t;document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));const ab=document.querySelector(`#atabs button[data-go=${t}]`);if(ab){const c=$('#atabs');c.scrollLeft=ab.offsetLeft-(c.clientWidth-ab.offsetWidth)/2}
+  document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('tabhide',!el.dataset.tab.split(' ').includes(t))});
+  if(t==='ov'||t==='da'){clearTimeout(window._rt);window._rt=setTimeout(render,30)}}
+document.querySelectorAll('#atabs button').forEach(b=>b.onclick=()=>{showTab(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})});
+showTab(TAB);
+</script>
+</body>
+</html>

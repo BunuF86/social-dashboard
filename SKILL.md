@@ -1,6 +1,6 @@
 ---
 name: social-dashboard
-description: Build a personal social media and ads dashboard for anyone. Asks in a short, friendly chat which networks they want, sends the connect link for each one through MCP Ads, then pulls the data from the accounts they connected - Instagram, Facebook Page, TikTok, LinkedIn, Threads, Meta Ads and Google Ads - as a designed, interactive HTML report that opens on their screen. Shows the last 28 days against the 28 before: followers, reach, engagement, best and weakest posts, what works by format, ad spend, leads, cost per lead and ROAS, plus short written insights. Use for "תבנה לי דשבורד סושיאל", "דשבורד שיווק", "איך הרשתות שלי עובדות", "סיכום סושיאל ומודעות", "social dashboard", "marketing dashboard", "how are my socials doing". Read-only. Respond in Hebrew unless asked otherwise.
+description: Build a personal social media and ads dashboard for anyone. Asks in a short, friendly chat which networks they want, sends the connect link for each one through MCP Ads, then pulls the data from the accounts they connected - Instagram, Facebook Page, TikTok, LinkedIn, Threads, Meta Ads and Google Ads - as a designed, interactive HTML report that opens on their screen. Shows the last 28 days against the 28 before: followers, reach, engagement, best and weakest posts, what works by format, ad spend, leads, cost per lead and ROAS, plus short written insights, and a second "מודעות" tab (spend vs revenue, creatives, alerts, proposals to approve) when a Meta ad account is connected. Use for "תבנה לי דשבורד סושיאל", "דשבורד שיווק", "איך הרשתות שלי עובדות", "סיכום סושיאל ומודעות", "social dashboard", "marketing dashboard", "how are my socials doing". Read-only. Respond in Hebrew unless asked otherwise.
 ---
 
 # דשבורד סושיאל ומודעות · AI פשוט
@@ -46,6 +46,10 @@ Rules:
 ## 3. Write `dashboard.json`
 
 Follow `references/data-schema.md` exactly. Then write 3 to 5 `insights` in plain Hebrew, each one sentence that points at something in the data ("הרילס הביאו פי 2 מעורבות מתמונות", "עלות לליד ירדה ב-18% מול החודש הקודם"). Only claims the numbers in the JSON support. No advice to spend more, no promises.
+
+## 3b. The ads tab
+
+If a Meta ad account is connected and has campaigns, also fill `ads_detail` as `references/collect.md` explains ("Meta Ads: the ads tab"). The dashboard then opens with two tabs, סושיאל and מודעות (spend vs. revenue with a chart you can compare to views, clicks or leads, KPI cards, funnel, live campaigns with budget left and a countdown, creatives ranked by revenue, alerts, Claude's proposals waiting for approval, and tables). Buttons in that tab never act on their own: they copy a request to the clipboard for the person to paste back to you. When they paste one, treat it as a normal request: for anything that spends money or publishes, create it PAUSED and show it before turning it on.
 
 ## 4. Build and open
 

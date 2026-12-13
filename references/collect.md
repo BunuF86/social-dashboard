@@ -32,6 +32,16 @@ If Instagram is linked through a Facebook Page instead: `meta_ads_instagram_acco
 - `meta_ads_list_ad_accounts` → account id, currency.
 - Campaign level for each period: `meta_ads_insights_report_start` (`level="campaign"`, `since`, `until`, `fields="campaign_name,campaign_id,spend,impressions,clicks,ctr,actions,action_values,purchase_roas"`) then `meta_ads_insights_report_result`. Results = the `actions` entry that matches the campaign goal (lead, onsite_conversion.lead_grouped, purchase, link_click); revenue = matching `action_values` when present.
 
+### Meta Ads: the ads tab (`ads_detail`)
+The dashboard has a second tab, "מודעות", built from `ads_detail` (schema in `data-schema.md`). Fill it whenever a Meta ad account is connected and has campaigns in the last 90 days:
+- `meta_ads_list_campaigns` (`status_filter="ALL"`) → id, name, status, objective, start_time, stop_time, daily_budget / lifetime_budget (in cents: divide by 100; if empty, read the ad set via `meta_ads_list_adsets`).
+- Daily rows: `meta_ads_insights_report_start` with `level="campaign"`, `time_increment="1"`, the last 90 days, `fields="campaign_id,campaign_name,spend,impressions,reach,inline_link_clicks,actions,action_values,frequency,instagram_profile_visits"`, then `meta_ads_insights_report_result` until complete. One row per campaign per day. For a campaign that is live right now you may add hourly rows for the last 2 days (`breakdowns="hourly_stats_aggregated_by_advertiser_time_zone"`, `g:"h"`, convert to local time).
+- Creatives: the same report at `level="ad"` without `time_increment` → per ad spend, impressions, clicks, purchases, revenue, leads, video views, profile visits. Merge ads that share a name. Picture: `meta_ads_list_image_assets` (match by file name) or `meta_ads_list_creative_assets` → `thumbnail_url`; when that URL wraps another one in `?url=`, use the inner URL (full size). Leave `img` empty if you cannot find it.
+- Mapping from `actions`: purch = `purchase`, rev = `action_values` `purchase`, leads = `lead` or `onsite_conversion.messaging_conversation_started_7d`, lpv = `landing_page_view`, views = `video_view`, eng = `post_engagement`, pv = `instagram_profile_visits`.
+- group: `course` for sales / leads campaigns (OUTCOME_SALES, OUTCOME_LEADS, CONVERSIONS), `live` for everything else (engagement, traffic, awareness, profile visits).
+- `proposals`: 2–4 next steps Claude suggests from these numbers only (re-run the creative with the best ROAS, boost a post that already beats the median, retarget people who watched). Each one: id, kind, title, why (one sentence with the number), goal, budget, expect. Never claim results you cannot back.
+- `cfg.salesLabel` / `cfg.salesShort`: a short name for the sales campaigns (e.g. "מכירות: הקורס שלי" / "הקורס"). Currency is shown in ₪; if the account is not ILS, say so in `notes`.
+
 ## Google Ads (google_ads_action)
 - `google_ads_list_customers` (or `google_ads_find_account` under an MCC).
 - `google_ads_campaign_performance` for each period → per campaign cost, clicks, impressions, conversions, conversion value.
